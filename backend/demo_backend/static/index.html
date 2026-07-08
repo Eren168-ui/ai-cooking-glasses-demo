@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>真机厨房 Demo 控制台</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 16px; line-height: 1.4; }
+    button { margin: 4px 8px 4px 0; padding: 6px 10px; }
+    img { max-width: 640px; border: 1px solid #aaa; display: block; margin-top: 8px; }
+    pre { background: #f4f4f4; padding: 8px; max-height: 260px; overflow: auto; }
+    .row { margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <h1>真机厨房 Demo 控制台</h1>
+
+  <div class="row">
+    <button id="start">开始真机厨房 Demo</button>
+    <button id="confirm">人工确认识别：番茄 + 鸡蛋</button>
+    <button id="finalize">写入人工验收结论</button>
+  </div>
+
+  <h2>状态</h2>
+  <div>眼镜连接状态：<span id="agent">-</span></div>
+  <div>Agent 状态：<span id="phase">-</span></div>
+  <div>当前步骤：<span id="step">-</span></div>
+  <div>识别结果：<span id="objects">-</span></div>
+  <div>识别模式：<span id="vision">-</span></div>
+  <div>HUD 文案：<span id="hud">-</span></div>
+  <div>TTS 文案：<span id="tts">-</span></div>
+  <div>最终结论：<span id="conclusion">-</span></div>
+
+  <h2>眼镜真实图片</h2>
+  <div id="capture-path">-</div>
+  <img id="capture" alt="等待眼镜真实拍摄图片">
+
+  <h2>人工验收</h2>
+  <label><input type="checkbox" data-check="saw_hud"> 我戴着眼镜看到了 HUD</label><br>
+  <label><input type="checkbox" data-check="heard_tts"> 我戴着眼镜听到了 TTS</label><br>
+  <label><input type="checkbox" data-check="pressed_button"> 我按了实体键且流程进入下一步</label><br>
+  <label><input type="checkbox" data-check="real_capture"> 图片来自眼镜真实拍摄</label><br>
+  <label><input type="checkbox" data-check="no_adb_mainflow"> demo 主流程没有使用 adb shell</label>
+
+  <h2>全流程事件日志</h2>
+  <pre id="events"></pre>
+
+  <h2>V1.6 自动观察 Demo</h2>
+  <div class="row">
+    <button id="auto-start">开始自动厨房 Demo</button>
+    <button id="auto-pause">暂停</button>
+    <button id="auto-resume">继续</button>
+    <button id="auto-force-next">强制下一步</button>
+    <button id="auto-repeat-tts">重复语音</button>
+    <button id="auto-stop">结束自动 Demo</button>
+  </div>
+  <div>auto 模式：<span id="auto-mode">-</span></div>
+  <div>auto 阶段：<span id="auto-phase">-</span></div>
+  <div>auto 当前步骤：<span id="auto-step">-</span></div>
+  <div>auto 步骤进度：<span id="auto-progress">-</span></div>
+  <div>latest frame：<span id="auto-frame">-</span></div>
+  <div>change_score：<span id="auto-change">-</span></div>
+  <div>qwen calls：<span id="auto-qwen-calls">-</span></div>
+  <div>auto transitions：<span id="auto-transitions">-</span></div>
+  <div>manual overrides：<span id="manual-overrides">-</span></div>
+  <div>last error：<span id="auto-error">-</span></div>
+  <pre id="auto-events"></pre>
+
+  <script>
+    async function post(url, body) {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(body || {})
+      });
+      if (!res.ok) alert(await res.text());
+      return res.json();
+    }
+
+    async function refresh() {
+      const s = await (await fetch('/api/state')).json();
+      document.getElementById('agent').textContent = s.agent_connected ? 'CONNECTED' : 'DISCONNECTED';
+      document.getElementById('phase').textContent = s.phase;
+      document.getElementById('step').textContent = s.current_step || '-';
+      document.getElementById('objects').textContent = (s.objects || []).join(', ') || '-';
+      document.getElementById('vision').textContent = s.vision_mode || '-';
+      document.getElementById('hud').textContent = s.hud_text || '-';
+      document.getElementById('tts').textContent = s.tts_text || '-';
+      document.getElementById('conclusion').textContent = s.final_conclusion || '-';
+      document.getElementById('capture-path').textContent = s.capture_file || '-';
+      if (s.capture_file) document.getElementById('capture').src = '/api/capture?ts=' + Date.now();
+      document.getElementById('events').textContent = (s.events || []).map(e => JSON.stringify(e)).join('\n');
+      const a = s.auto_observe_v1_6 || {};
+      const counters = a.counters || {};
+      document.getElementById('auto-mode').textContent = a.mode || '-';
+      document.getElementById('auto-phase').textContent = a.phase || '-';
+      document.getElementById('auto-step').textContent = a.current_step_title || a.current_step_id || '-';
+      document.getElementById('auto-progress').textContent = ((a.current_step_index || 0) + 1) + ' / ' + (a.recipe_steps_count || '-');
+      document.getElementById('auto-frame').textContent = a.last_frame_file || '-';
+      document.getElementById('auto-change').textContent = a.last_change_score == null ? '-' : a.last_change_score;
+      document.getElementById('auto-qwen-calls').textContent = counters.qwen_calls_count || 0;
+      document.getElementById('auto-transitions').textContent = counters.auto_transitions_count || 0;
+      document.getElementById('manual-overrides').textContent = counters.manual_override_count || 0;
+      document.getElementById('auto-error').textContent = a.last_error || '-';
+      document.getElementById('auto-events').textContent = (a.events || []).map(e => JSON.stringify(e)).join('\n');
+      for (const box of document.querySelectorAll('[data-check]')) {
+        box.checked = !!s.manual_checks[box.dataset.check];
+      }
+    }
+
+    document.getElementById('start').onclick = async () => { await post('/api/start'); refresh(); };
+    document.getElementById('confirm').onclick = async () => { await post('/api/confirm_recognition'); refresh(); };
+    document.getElementById('finalize').onclick = async () => { await post('/api/finalize'); refresh(); };
+    document.getElementById('auto-start').onclick = async () => { await post('/api/auto/start'); refresh(); };
+    document.getElementById('auto-pause').onclick = async () => { await post('/api/auto/pause'); refresh(); };
+    document.getElementById('auto-resume').onclick = async () => { await post('/api/auto/resume'); refresh(); };
+    document.getElementById('auto-force-next').onclick = async () => { await post('/api/auto/force_next'); refresh(); };
+    document.getElementById('auto-repeat-tts').onclick = async () => { await post('/api/auto/repeat_tts'); refresh(); };
+    document.getElementById('auto-stop').onclick = async () => { await post('/api/auto/stop'); refresh(); };
+    document.querySelectorAll('[data-check]').forEach(box => {
+      box.onchange = async () => {
+        const body = {};
+        document.querySelectorAll('[data-check]').forEach(b => body[b.dataset.check] = b.checked);
+        await post('/api/checks', body);
+        refresh();
+      };
+    });
+    setInterval(refresh, 1000);
+    refresh();
+  </script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI 眼镜厨房助手 Web 控制台 V0</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">AI Glass Kitchen Hardware Video Test V0</p>
+        <h1>AI 眼镜视频真机测试台</h1>
+      </div>
+      <div class="status-strip">
+        <span id="modeBadge" class="badge">offline</span>
+        <span id="connectionBadge" class="badge muted">loading</span>
+        <span class="badge danger">网页结果不算硬件结果</span>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="notice">
+        <strong>给老师看的重点：</strong>
+        现在的测试方式是：电脑或平板播放第一人称做菜视频，用户戴眼镜看屏幕；真正有效的结果必须反馈到眼镜硬件上，包括 HUD 字幕、TTS 播报、实体键确认和 DEMO_DONE。控制台只负责播放素材、记录证据和看后端状态。
+      </section>
+
+      <section class="demo-note panel wide">
+        <strong>Demo 说明：</strong>
+        在电脑上全屏播放第一人称做菜视频，佩戴眼镜看电脑屏幕。眼镜拍到的视频画面会回传到 8790，千问模型识别后，结果必须回到眼镜 HUD / TTS / 实体键流程。
+      </section>
+
+      <section class="demo-console panel wide">
+        <div class="demo-header">
+          <div>
+            <p class="eyebrow">Real Glasses Demo</p>
+            <h2>真机 Demo 操作台</h2>
+          </div>
+          <div class="demo-status-row">
+            <span id="realAgentBadge" class="pill danger-pill">眼镜未连接</span>
+            <span id="realPhaseBadge" class="pill">8790: 未知</span>
+            <span id="realRunBadge" class="pill">run: 未开始</span>
+          </div>
+        </div>
+        <div class="demo-layout">
+          <div class="demo-actions">
+            <div id="nextActionBox" class="next-action">正在读取真实后端状态...</div>
+            <button id="topAutoBtn" class="accent">一键倒计时自动拍照识别</button>
+            <div class="primary-actions">
+              <button id="topStartBtn">1. 开始真机拍照</button>
+              <button id="topConfirmBtn" class="secondary">2. 调用千问识别</button>
+              <button id="topRefreshBtn" class="ghost">刷新状态</button>
+            </div>
+            <div class="tts-actions">
+              <button id="ttsBootBtn" class="secondary">TTS 开机流程</button>
+              <button id="ttsSaltBtn" class="secondary">TTS 盐在左边</button>
+              <button id="ttsBurnBtn" class="secondary">TTS 可能糊锅</button>
+            </div>
+            <div id="realModelBox" class="model-box">模型状态：未开始</div>
+            <div id="realErrorBox" class="error-box" hidden></div>
+          </div>
+          <div class="demo-capture">
+            <div class="panel-title">
+              <h2>眼镜刚刚拍到的照片</h2>
+              <span id="realCaptureBadge" class="pill">暂无照片</span>
+            </div>
+            <div id="realCapturePreview" class="image-preview">
+              <span>开始真机拍照后，这里会显示眼镜回传图片</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid overview">
+        <article class="panel metric">
+          <span>控制台页面</span>
+          <strong>8791</strong>
+          <small>播放视频、看硬件事件、保存证据，不替代眼镜。</small>
+        </article>
+        <article class="panel metric">
+          <span>真实眼镜后端</span>
+          <strong>8790</strong>
+          <small>眼镜 agentd 连接这里，HUD/TTS/按键都以它为准。</small>
+        </article>
+        <article class="panel metric">
+          <span>当前演示编号</span>
+          <strong id="runId">未开始</strong>
+          <small id="currentStep">当前步骤：未开始</small>
+        </article>
+      </section>
+
+      <section class="grid main-grid">
+        <article class="panel story-panel wide">
+          <div class="panel-title">
+            <h2>这个项目到底在演示什么</h2>
+            <span class="pill">视频代替厨房现场</span>
+          </div>
+          <p class="plain-lead" id="audiencePitch">眼镜看到你正在做哪一步，然后把下一步、火候、时间和安全提醒告诉你。</p>
+          <div id="storyList" class="story-list"></div>
+        </article>
+
+        <article class="panel controls">
+          <div class="panel-title">
+            <h2>测试方式</h2>
+            <button id="refreshBtn" class="ghost">刷新</button>
+          </div>
+          <label class="field">
+            <span>选择这次怎么测试</span>
+            <select id="modeSelect">
+              <option value="offline">离线演示：不用真机，先看完整流程</option>
+              <option value="replay">素材演示：用图片/视频截图模拟眼镜看到的画面</option>
+              <option value="hardware_video">视频真机测试：戴眼镜看做菜视频，反馈必须回到眼镜</option>
+              <option value="proxy">真机演示：连接队友电脑上的真实眼镜后台</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>队友真机程序地址</span>
+            <input id="targetInput" value="http://127.0.0.1:8790">
+          </label>
+          <button id="applyModeBtn">应用模式</button>
+          <div class="callout">
+            <p>视频真机测试时，8791 负责播放视频和记录证据；8790 负责真实眼镜链路。</p>
+            <p>一句话：眼镜连 8790，人看 8791。</p>
+          </div>
+        </article>
+
+        <article class="panel video-panel">
+          <div class="panel-title">
+            <h2>测试视频</h2>
+            <span id="videoSourceBadge" class="pill">未选择视频</span>
+          </div>
+          <div class="video-player">
+            <video id="testVideo" controls playsinline></video>
+            <div id="videoEmpty" class="video-empty">选择本地视频，或填写一个可直接播放的 MP4 链接。</div>
+          </div>
+          <label class="field">
+            <span>视频标题</span>
+            <input id="videoTitle" placeholder="例如：第一人称炒菜视频，无字幕无水印">
+          </label>
+          <label class="field">
+            <span>视频链接或素材页面</span>
+            <input id="videoUrl" placeholder="https://...">
+          </label>
+          <label class="field">
+            <span>备注</span>
+            <input id="videoNotes" placeholder="例如：尽量不跳步，锅和手部动作清楚">
+          </label>
+          <div class="upload-row">
+            <input id="videoFileInput" type="file" accept="video/*">
+            <button id="loadVideoFileBtn" class="secondary">加载本地视频</button>
+            <button id="saveVideoSourceBtn">记录视频素材</button>
+          </div>
+          <p class="danger-text">视频只是厨房现场替代物；真正要看眼镜是否把识别结果显示和播报出来。</p>
+        </article>
+
+        <article class="panel hardware-panel">
+          <div class="panel-title">
+            <h2>眼镜硬件反馈</h2>
+            <span id="hardwareStatus" class="pill danger-pill">未完成硬件验收</span>
+          </div>
+          <div id="hardwareChecklist" class="hardware-checklist"></div>
+          <div class="button-grid hardware-buttons">
+            <button data-hardware-event="glasses_frame" class="secondary">收到眼镜画面</button>
+            <button data-hardware-event="websocket_binary" class="secondary">真实链路回传</button>
+            <button data-hardware-event="hud_seen" class="secondary">HUD 已显示</button>
+            <button data-hardware-event="tts_heard" class="secondary">TTS 已播报</button>
+            <button data-hardware-event="physical_button" class="secondary">实体键已按</button>
+            <button data-hardware-event="demo_done" class="secondary">DEMO_DONE 收到</button>
+          </div>
+          <div class="button-grid">
+            <button id="sendStepRealBtn" class="ghost">尝试发送当前步骤到 8790</button>
+            <button id="demoDoneRealBtn" class="ghost">尝试通知 8790 结束</button>
+          </div>
+          <p class="danger-text">只有上面 6 项都完成，才能说“戴眼镜看视频的硬件交互测试通过”；这仍不等于真实厨房做菜已验收。</p>
+        </article>
+
+        <article class="panel controls">
+          <div class="panel-title">
+            <h2>流程控制</h2>
+            <span id="doneFlag" class="pill">流程未结束</span>
+          </div>
+          <div class="button-grid">
+            <button id="startBtn">开始视频真机测试</button>
+            <button id="manualBtn" class="secondary">确认这一步完成</button>
+            <button id="buttonOkBtn" class="secondary">模拟眼镜确认键</button>
+            <button id="demoDoneBtn" class="secondary">结束流程</button>
+            <button id="saveSummaryBtn" class="accent">保存测试记录</button>
+            <button id="resetBtn" class="ghost">重置</button>
+          </div>
+          <label class="field">
+            <span>给这一步加一句备注</span>
+            <input id="manualNote" placeholder="例如：眼镜 HUD 已提示下番茄，用户按下实体键">
+          </label>
+          <p class="auto-model" id="autoModel">当前还没有接自动识别模型</p>
+        </article>
+
+        <article class="panel image-panel">
+          <div class="panel-title">
+            <h2>眼镜看到的画面 / 截图</h2>
+            <span id="imageSource" class="pill">暂无画面</span>
+          </div>
+          <div id="imagePreview" class="image-preview">
+            <span>尚未加载图片</span>
+          </div>
+          <div class="upload-row">
+            <input id="imageInput" type="file" accept="image/*">
+            <button id="loadSampleBtn" class="secondary">加载内置样例</button>
+            <button id="uploadReplayBtn">上传演示图片</button>
+          </div>
+          <p class="danger-text">上传图片只能做预检。真机测试必须由眼镜实际看视频画面并回传。</p>
+        </article>
+
+        <article class="panel steps">
+          <div class="panel-title">
+            <h2>视频中的做菜步骤</h2>
+            <span class="pill">默认用番茄炒蛋 12 步</span>
+          </div>
+          <div id="stepsList" class="steps-list"></div>
+        </article>
+
+        <article class="panel timeline">
+          <div class="panel-title">
+            <h2>测试过程记录</h2>
+            <span id="eventCount" class="pill">0 条记录</span>
+          </div>
+          <ol id="eventsList"></ol>
+        </article>
+
+        <article class="panel summary-panel">
+          <div class="panel-title">
+            <h2>测试记录预览</h2>
+            <span class="pill danger-pill">区分视频测试和真实做菜</span>
+          </div>
+          <pre id="summaryPreview">尚未保存测试记录。</pre>
+        </article>
+
+        <article class="panel runs-panel">
+          <div class="panel-title">
+            <h2>已保存的测试记录</h2>
+            <button id="runsBtn" class="ghost">更新列表</button>
+          </div>
+          <div id="runsList" class="runs-list"></div>
+        </article>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "default_mode": "offline",
+  "console_port": 8791,
+  "real_backend_target": "http://127.0.0.1:8790",
+  "reserved_real_backend_port": 8790,
+  "notes": [
+    "8790 is reserved for the existing real glasses demo_backend.",
+    "8791 is used by this independent Web console.",
+    "Do not point glasses agentd to 8791."
+  ]
+}

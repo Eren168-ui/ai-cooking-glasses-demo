@@ -1,0 +1,12 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.DS_Store
+*.log
+.env
+config.json
+demo_runs/*
+!demo_runs/.gitkeep

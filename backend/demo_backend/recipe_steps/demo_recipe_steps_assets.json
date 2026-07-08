@@ -1,0 +1,201 @@
+[
+  {
+    "step_id": "step_01_cut_tomato",
+    "order": 1,
+    "title": "番茄去皮并切厚片",
+    "goal": "番茄完成去皮并切好，片或块略厚，适合下锅翻炒。",
+    "visual_cues": [
+      "看到食材：番茄、鸡蛋、hand",
+      "看到工具：刀、砧板、炒锅、锅铲",
+      "动作：番茄可以按口感选择去皮，再切成稍厚的片或块，不要切太碎。",
+      "完成状态：番茄完成去皮并切好，片或块略厚，适合下锅翻炒。",
+      "逐字稿提示：但你要軟嫩的話",
+      "参考画面数：8"
+    ],
+    "transition_criteria": "番茄完成去皮并切好，片或块略厚，适合下锅翻炒。",
+    "hud_hint": "切番茄",
+    "tts_hint": "番茄切厚一点，不要切太碎。",
+    "source": {
+      "from": "glasses_recipe_steps.json",
+      "source_step_index": 1,
+      "time_range": "0.0-52.14s",
+      "confidence": 0.0
+    }
+  },
+  {
+    "step_id": "step_02_cut_tomato",
+    "order": 2,
+    "title": "锅中加少油，下番茄翻炒并加入番茄酱",
+    "goal": "番茄被炒香，番茄酱混匀，颜色和风味变浓。",
+    "visual_cues": [
+      "看到食材：番茄、番茄酱",
+      "看到工具：无法确定",
+      "动作：锅中加入适量食用油，下番茄翻炒，加入一点番茄酱提升颜色和风味。",
+      "完成状态：番茄被炒香，番茄酱混匀，颜色和风味变浓。",
+      "逐字稿提示：好熱鍋之後"
+    ],
+    "transition_criteria": "番茄被炒香，番茄酱混匀，颜色和风味变浓。",
+    "hud_hint": "切番茄",
+    "tts_hint": "先炒番茄，再加一点番茄酱提味提色。",
+    "source": {
+      "from": "glasses_recipe_steps.json",
+      "source_step_index": 2,
+      "time_range": "52.14-128.01s",
+      "confidence": 0.0
+    }
+  },
+  {
+    "step_id": "step_03_cut_tomato",
+    "order": 3,
+    "title": "番茄酱汁加糖调味，倒入芡汁勾芡收浓",
+    "goal": "番茄酱汁呈黏滑浓稠状态，味道酸甜适口，已盛出备用。",
+    "visual_cues": [
+      "看到食材：番茄、番茄酱、糖、盐",
+      "看到工具：碗、勺",
+      "动作：番茄酱汁微酸，加入适量白糖中和，然后倒入调好的水淀粉，边倒边翻…",
+      "完成状态：番茄酱汁呈黏滑浓稠状态，味道酸甜适口，已盛出备用。",
+      "逐字稿提示：所以基本上我們就不再加鹽了"
+    ],
+    "transition_criteria": "番茄酱汁呈黏滑浓稠状态，味道酸甜适口，已盛出备用。",
+    "hud_hint": "切番茄",
+    "tts_hint": "加糖调味并勾薄芡，看到酱汁变黏稠后盛出备用。",
+    "source": {
+      "from": "glasses_recipe_steps.json",
+      "source_step_index": 3,
+      "time_range": "128.01-166.26s",
+      "confidence": 0.0
+    }
+  },
+  {
+    "step_id": "step_04_cut_tomato",
+    "order": 4,
+    "title": "稍微洗锅，防止下一步鸡蛋粘锅",
+    "goal": "锅底没有明显残留酱汁，后续炒蛋不容易粘。",
+    "visual_cues": [
+      "看到食材：无法确定",
+      "看到工具：炒锅",
+      "动作：番茄酱汁处理好后，把锅稍微洗一下，减少后面炒蛋粘锅。",
+      "完成状态：锅底没有明显残留酱汁，后续炒蛋不容易粘。",
+      "逐字稿提示：我們鍋子不稍微把它洗一下"
+    ],
+    "transition_criteria": "锅底没有明显残留酱汁，后续炒蛋不容易粘。",
+    "hud_hint": "切番茄",
+    "tts_hint": "先把锅洗一下，避免下一步鸡蛋粘锅。",
+    "source": {
+      "from": "glasses_recipe_steps.json",
+      "source_step_index": 4,
+      "time_range": "166.26-174.06s",
+      "confidence": 0.0
+    }
+  },
+  {
+    "step_id": "step_05_prepare_eggs",
+    "order": 5,
+    "title": "碗中打散鸡蛋，加入少许盐搅匀",
+    "goal": "蛋液颜色均匀，盐已混匀。",
+    "visual_cues": [
+      "看到食材：鸡蛋、盐",
+      "看到工具：碗、筷子",
+      "动作：鸡蛋中加入少许盐，搅打均匀，让蛋本身有基础味道。",
+      "完成状态：蛋液颜色均匀，盐已混匀。",
+      "逐字稿提示：接下來我們蛋的部分"
+    ],
+    "transition_criteria": "蛋液颜色均匀，盐已混匀。",
+    "hud_hint": "打鸡蛋",
+    "tts_hint": "鸡蛋加少许盐，搅到颜色均匀。",
+    "source": {
+      "from": "glasses_recipe_steps.json",
+      "source_step_index": 5,
+      "time_range": "174.06-194.99s",
+      "confidence": 0.0
+    }
+  },
+  {
+    "step_id": "step_06_prepare_ingredients",
+    "order": 6,
+    "title": "锅中倒入适量油烧热",
+    "goal": "锅底有薄薄一层热油，温度合适，准备倒入蛋液。",
+    "visual_cues": [
+      "看到食材：食用油",
+      "看到工具：炒锅、锅铲",
+      "动作：洗净的锅重新上火，倒入少许食用油铺开并烧热，为下蛋液做准备。",
+      "完成状态：锅底有薄薄一层热油，温度合适，准备倒入蛋液。",
+      "逐字稿提示：我們就加一點點的油"
+    ],
+    "transition_criteria": "锅底有薄薄一层热油，温度合适，准备倒入蛋液。",
+    "hud_hint": "准备食材",
+    "tts_hint": "锅里加适量油并铺开，大火烧热准备倒蛋液。",
+    "source": {
+      "from": "glasses_recipe_steps.json",
+      "source_step_index": 6,
+      "time_range": "194.99-217.6s",
+      "confidence": 0.0
+    }
+  },
+  {
+    "step_id": "step_07_prepare_eggs",
+    "order": 7,
+    "title": "倒入蛋液，大火炒至刚刚凝固成块",
+    "goal": "鸡蛋呈大块状且金黄滑嫩，刚刚凝固成块。",
+    "visual_cues": [
+      "看到食材：鸡蛋",
+      "看到工具：炒锅、锅铲",
+      "动作：倒入打匀的蛋液，大火下锅，用铲子轻轻推动，炒至刚刚凝固成块即可…",
+      "完成状态：鸡蛋呈大块状且金黄滑嫩，刚刚凝固成块。",
+      "逐字稿提示：來我們把蛋放進來"
+    ],
+    "transition_criteria": "鸡蛋呈大块状且金黄滑嫩，刚刚凝固成块。",
+    "hud_hint": "打鸡蛋",
+    "tts_hint": "倒入蛋液，大火炒到刚刚凝固成块就盛出或转小火。",
+    "source": {
+      "from": "glasses_recipe_steps.json",
+      "source_step_index": 7,
+      "time_range": "217.6-234.8s",
+      "confidence": 0.0
+    }
+  },
+  {
+    "step_id": "step_08_cut_tomato",
+    "order": 8,
+    "title": "倒回番茄酱汁，翻炒均匀收汁",
+    "goal": "鸡蛋成块且软滑，红亮浓稠的番茄汁完美包裹住每一块鸡蛋并收汁完成。",
+    "visual_cues": [
+      "看到食材：番茄、鸡蛋",
+      "看到工具：炒锅、锅铲",
+      "动作：将之前盛出的浓稠番茄酱汁倒回锅中，与金黄的鸡蛋块轻轻翻拌均匀…",
+      "完成状态：鸡蛋成块且软滑，红亮浓稠的番茄汁完美包裹住每一块鸡蛋并收汁完成。",
+      "逐字稿提示：剛才做好的番茄把它放進來"
+    ],
+    "transition_criteria": "鸡蛋成块且软滑，红亮浓稠的番茄汁完美包裹住每一块鸡蛋并收汁完成。",
+    "hud_hint": "切番茄",
+    "tts_hint": "倒回番茄汁，与鸡蛋块轻轻拌匀让汤汁裹满鸡蛋并收汁。",
+    "source": {
+      "from": "glasses_recipe_steps.json",
+      "source_step_index": 8,
+      "time_range": "234.8-270.14s",
+      "confidence": 0.0
+    }
+  },
+  {
+    "step_id": "step_09_cut_tomato",
+    "order": 9,
+    "title": "整体软嫩滑润后，关火出锅装盘",
+    "goal": "番茄炒蛋出锅装盘完成，整体红绿相间，滑嫩多汁。",
+    "visual_cues": [
+      "看到食材：番茄、鸡蛋",
+      "看到工具：盘子",
+      "动作：确认番茄汁与鸡蛋完美融合、滑嫩多汁后，立刻关火，盛出装盘。",
+      "完成状态：番茄炒蛋出锅装盘完成，整体红绿相间，滑嫩多汁。",
+      "逐字稿提示：這樣就完成了"
+    ],
+    "transition_criteria": "番茄炒蛋出锅装盘完成，整体红绿相间，滑嫩多汁。",
+    "hud_hint": "切番茄",
+    "tts_hint": "整体软嫩多汁时，立刻关火装盘。",
+    "source": {
+      "from": "glasses_recipe_steps.json",
+      "source_step_index": 9,
+      "time_range": "270.14-287.58s",
+      "confidence": 0.0
+    }
+  }
+]
