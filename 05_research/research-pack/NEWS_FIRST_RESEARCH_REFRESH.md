@@ -77,6 +77,11 @@
 - `N106_工信部_人工智能加行动意见_2025.png`
 - 总览：`05_research/research-pack/10_news-first-refresh/news_first_contact_sheet.png`
 
+### 新增背景页图卡
+
+- 图片与可直接使用文案：`05_research/research-pack/PPT_BACKGROUND_COPY_AND_VISUALS.md`
+- 图卡目录：`05_research/research-pack/10_news-first-refresh/background-visuals/`
+
 ## 真实性边界
 
 - N101的87.1%只代表该次1333名受访青年调查，不能写成“全国87.1%的年轻人”。
